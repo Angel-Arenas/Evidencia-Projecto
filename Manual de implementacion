@@ -1,0 +1,91 @@
+
+
+
+
+
+Instalacion de Docker y ejecucion contenedor mediante comando 
+# para ver tu i`p publica
+ curl ifconfig.me
+#Para ver log del contenedor 
+docker logs --tail 100 -f angel-arenas-backend
+#Para detener y eliminar contenedores 
+ docker stop bodega-peirano-frontend && docker rm bodega-peirano-frontend
+#Comando para levantar contenedores 
+docker start <nombre_o_id_del_contenedor>
+# Instalar Docker (solo primera vez)
+sudo apt update && sudo apt install docker.io -y
+sudo systemctl start docker
+sudo systemctl enable docker
+sudo usermod -aG docker $USER
+newgrp docker
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#Comando rapido para instalar docker 
+sudo apt update && sudo apt install docker.io -y && sudo systemctl start docker && sudo systemctl enable docker && sudo usermod -aG docker $USER && newgrp docker
+
+
+
+
+1 : SQLSERVERBD
+
+#Comando rapido para instalar docker 
+sudo apt update && sudo apt install docker.io -y && sudo systemctl start docker && sudo systemctl enable docker && sudo usermod -aG docker $USER && newgrp docker
+
+
+
+docker run -d --name sqlserver-db -e SA_PASSWORD="Angel12345!" -e ACCEPT_EULA="Y" -e MSSQL_PID="Express" -p 1433:1433 -v sqlserver_data:/var/opt/mssql mcr.microsoft.com/mssql/server:2022-latest
+
+
+
+
+2: Backend
+
+#Comando rapido para instalar docker 
+sudo apt update && sudo apt install docker.io -y && sudo systemctl start docker && sudo systemctl enable docker && sudo usermod -aG docker $USER && newgrp docker
+
+
+
+ docker run -d --name angel-arenas-backend --restart unless-stopped -p 8085:8085 -e PORT=8085 -e TZ=America/Lima -e DATABASE_URL="jdbc:sqlserver://54.90.233.22:1433;databaseName=BodegaPeiranoDBF;encrypt=false;trustServerCertificate=true" -e DATABASE_USERNAME=sa -e DATABASE_PASSWORD="Angel12345!" -e DATABASE_DRIVER=com.microsoft.sqlserver.jdbc.SQLServerDriver jazett/springboot-sqlserver
+
+#Para probar apis 
+Swagger UI: http://54.234.169.129:8085/swagger-ui.html
+
+
+
+
+
+
+
+
+
+
+3: Frontend
+#Comando rapido para instalar docker 
+sudo apt update && sudo apt install docker.io -y && sudo systemctl start docker && sudo systemctl enable docker && sudo usermod -aG docker $USER && newgrp docker
+
+
+# Traer y ejecutar la imagen 
+docker pull jazett/frontend-peirano
+
+docker run -d \
+  -p 80:80 \
+  --name bodega-peirano-frontend \
+  -e BACKEND_URL="http://54.234.169.129:8085" \
+  jazett/frontend-peirano
+
+
+
+
+
